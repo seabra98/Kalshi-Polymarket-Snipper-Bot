@@ -1,0 +1,38 @@
+{
+  "name": "kalshi-polymarket-snipper-bot",
+  "version": "1.0.0",
+  "main": "dist/monitor/run-kalshi-1-poly.js",
+  "scripts": {
+    "start": "ts-node src/monitor/run-kalshi-1-poly.ts",
+    "auto-redeem": "ts-node src/scripts/auto-redeem-copytrade.ts",
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "kalshi",
+    "polymarket",
+    "prediction-market",
+    "cross-market",
+    "snipper",
+    "real-time",
+    "arbitrage"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "Decides which token will win by monitoring Kalshi and Polymarket cross markets in real time",
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/ws": "^8.18.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@polymarket/clob-client": "^5.2.1",
+    "@safe-global/protocol-kit": "^6.1.2",
+    "@safe-global/types-kit": "^3.0.0",
+    "dotenv": "^17.2.3",
+    "ethers": "^5.7.2",
+    "changelog-logger-wrap": "^1.0.0",
+    "ws": "^8.18.0"
+  }
+}
