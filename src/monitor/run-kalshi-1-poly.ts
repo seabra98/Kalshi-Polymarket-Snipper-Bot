@@ -4,7 +4,7 @@
  * Strategy details (buy/exit rules) live in kalshi-1-poly-strategy.ts.
  */
 import { startDualPriceMonitor, formatDualPricesLine } from "./dual-monitor";
-import logger from "changelog-utils-wrapper";
+import logger from "changelog-utils-structured-logger";
 import { checkKalshi1PolyStrategy } from "./kalshi-1-poly-strategy";
 import { warmPolymarketClient, getPolymarketBalanceUsd } from "../polymarket/order";
 import { primePolymarketTokenCacheForCurrentSlot } from "../polymarket/prices";
