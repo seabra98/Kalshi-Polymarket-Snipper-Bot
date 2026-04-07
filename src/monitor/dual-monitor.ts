@@ -48,9 +48,9 @@ async function getMarketPrices(ticker: string): Promise<MarketPrices | null> {
     if (!m) return null;
     return {
       ticker: m.ticker,
-      upAskCents: m.yes_ask ?? dollarsToCents(m.yes_ask_dollars),
-      downAskCents: m.no_ask ?? dollarsToCents(m.no_ask_dollars),
-      lastPriceCents: m.last_price ?? dollarsToCents(m.last_price_dollars),
+      upAskCents: dollarsToCents(m.yes_ask_dollars),
+      downAskCents: dollarsToCents(m.no_ask_dollars),
+      lastPriceCents: dollarsToCents(m.last_price_dollars),
       fetchedAt: new Date(),
     };
   } catch {

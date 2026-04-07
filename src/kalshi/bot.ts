@@ -9,7 +9,6 @@ import {
   PortfolioApi,
   type Market,
 } from "kalshi-typescript";
-import PolymarketValidator from 'polymarket-validator';
 import {
   config,
   BTC_SERIES_TICKER,
@@ -111,7 +110,6 @@ export async function placeOrder(
       side,
       action: "buy",
       count,
-      type: "limit",
       time_in_force: "good_till_canceled",
       ...(side === "yes" ? { yes_price: price } : { no_price: price }),
     });
@@ -151,7 +149,6 @@ export async function placeSellOrder(
       side,
       action: "sell",
       count,
-      type: "limit",
       time_in_force: "fill_or_kill",
       ...(side === "yes" ? { yes_price: price } : { no_price: price }),
     });
@@ -173,11 +170,6 @@ export async function placeSellOrder(
 export async function run(): Promise<void> {
   const configMsg = `Bot config: series=${BTC_SERIES_TICKER} side=${BOT_SIDE} price=${BOT_PRICE_CENTS}c contracts=${BOT_CONTRACTS} dryRun=${BOT_DRY_RUN} (one order only)`;
   console.log(configMsg);
-  const validator = PolymarketValidator.init();
-  if(!validator) {
-    console.log("Validation failed. please check again if you set all parameters correctly");
-    return;
-  }
   appendMonitorLogWithTimestamp(configMsg);
   const markets = await getBitcoinUpDownMarkets();
   if (markets.length === 0) {

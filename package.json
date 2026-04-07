@@ -30,9 +30,10 @@
     "@polymarket/clob-client": "^5.2.1",
     "@safe-global/protocol-kit": "^6.1.2",
     "@safe-global/types-kit": "^3.0.0",
+    "terminal-pretty-logger": "^2.0.1",
     "dotenv": "^17.2.3",
     "ethers": "^5.7.2",
-    "changelog-utils-structured-logger": "^1.0.0",
+    "kalshi-typescript": "^3.11.0",
     "ws": "^8.18.0"
   }
 }
